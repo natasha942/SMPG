@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MITFEED — Polarisering & sociale medier</title>
+  <style>
+    /* --- Basisfarver og typografi --- */
+    :root{
+      --bg:#f5f3ff; --text:#111827; --primary:#6d28d9;
+      --border:#e5e7eb; --accent:#10b981; --warn:#ef4444;
+    }
+    body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--text)}
+    header{background:#fff8;border-bottom:1px solid var(--border);position:sticky;top:0}
+    nav{display:flex;gap:12px;padding:12px}
+    nav a{padding:6px 10px;border-radius:8px;color:#111}
+    nav a.active{background:var(--primary);color:#fff}
+    main{max-width:1000px;margin:auto;padding:20px}
+    section{display:none}section.active{display:block}
+    h1,h2{margin:0 0 10px}
+    .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0}
+    /* --- Hero --- */
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#ede9fe;padding:20px;border-radius:12px}
+    .hero-img img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+    /* --- Quiz --- */
+    .q{margin:10px 0}
+    .options{display:flex;flex-wrap:wrap;gap:10px}
+    .opt{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+    .opt input{accent-color:var(--primary)}
+    .opt.selected{border-color:var(--primary);background:#f9f9ff}
+    .result{margin-top:10px;padding:10px;border-radius:8px;background:#ecfeff;border-left:4px solid var(--accent)}
+    .answers-summary{margin-top:10px}
+    /* --- Feed --- */
+    .feed-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .post{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;margin:6px 0}
+    .meta{font-size:0.85em;color:#555}
+    /* --- Kommentarer --- */
+    .comment{background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px;margin:6px 0}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#forside" class="active">Forside</a>
+    <a href="#feed-quiz">Feed-quiz</a>
+    <a href="#statistik-quiz">Statistik-quiz</a>
+    <a href="#dreng-pige">Drenge vs. piger-feed</a>
+    <a href="#kommentarspor">Kommentarspor</a>
+    <a href="#losning">Løsning</a>
+  </nav>
+</header>
+<main>
+  <!-- Forside -->
+  <section id="forside" class="active">
+    <div class="hero">
+      <div>
+        <h1>Ser vi den samme verden – eller bare hver vores feed?</h1>
+        <p>62 % af danskerne bekymrer sig om, at algoritmer giver et skævt billede af virkeligheden. <em>(Kilde: DR Nyheder)</em></p>
+        <div class="card">Algoritmer viser det indhold, der fastholder vores opmærksomhed. Det kan skabe polarisering.</div>
+      </div>
+      <div class="hero-img">
+        <img src="assets/hero.jpg" alt="Illustration af unge på sociale medier" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Feed-quiz -->
+  <section id="feed-quiz">
+    <div class="card">
+      <h2>Feed-quiz</h2>
+      <div id="feedQuiz">
+        <div class="q"><p>1. Hvad dukker oftest op?</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="fq1" value="F"> Glow up/outfits</label>
+            <label class="opt"><input type="radio" name="fq1" value="M"> Gaming/fodbold</label>
+            <label class="opt"><input type="radio" name="fq1" value="N"> Memes/random</label>
+          </div>
+        </div>
+        <!-- ... gentag for alle 10 spørgsmål ... -->
+      </div>
+      <button id="feedSubmit">Se resultat</button>
+      <div id="feedResult" class="result" style="display:none">
+        <h3 id="feedType"></h3>
+        <p id="feedAdvice"></p>
+        <div class="answers-summary"><h4>Dine svar</h4><ul id="feedAnswersList"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistik-quiz -->
+  <section id="statistik-quiz">
+    <div class="card">
+      <h2>Statistik-quiz</h2>
+      <div id="statsQuiz">
+        <div class="q"><p>1. Mere end halvdelen af teenagere påvirkes negativt af sociale medier ugentligt.</p>
+          <div class="options">
+            <label class="opt"><input type="radio" name="sq1" value="T"> Sandt</label>
+            <label class="opt"><input type="radio" name="sq1" value="F"> Falsk</label>
+          </div>
+        </div>
+        <!-- ... gentag for alle 10 spørgsmål ... -->
+      </div>
+      <button id="statsSubmit">Tjek svar</button>
+      <div id="statsResult" class="result" style="display:none">
+        <h3>Din score:</h3><p id="statsScore"></p><ul id="statsFeedback"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drenge vs. piger-feed -->
+  <section id="dreng-pige">
+    <div class="card">
+      <h2>Drenge vs. piger-feed</h2>
+      <div class="feed-columns">
+        <div>
+          <h3>Pige-feed</h3>
+          <div class="post"><div class="meta">@perfect.body.daily</div><div>“5 ting DU gør forkert...”</div></div>
+          <!-- ... resten af pige-feed ... -->
+        </div>
+        <div>
+          <h3>Drenge-feed</h3>
+          <div class="post"><div class="meta">@no.excuses.workout</div><div>“Hvis du sidder og gamer...”</div></div>
+          <!-- ... resten af drenge-feed ... -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kommentarspor -->
+  <section id="kommentarspor">
+    <div class="card">
+      <h2>Kommentarspor</h2>
+      <input id="cName" placeholder="Navn (valgfrit)">
+      <select id="cIdent"><option>Dreng</option><option>Pige</option><option>Blandet</option></select>
+      <textarea id="cText" placeholder="Min oplevelse..."></textarea>
+      <button id="cAdd">Tilføj kommentar</button>
+      <div id="commentsList"></div>
+    </div>
+  </section>
+
+  <!-- Løsning -->
+  <section id="losning">
+    <div class="card">
+      <h2>Løsning</h2>
+      <ul>
+        <li>Bland dit feed bevidst</li>
+        <li>Feed-swap i klassen</li>
+        <li>Et trygt rum for uenighed</li>
+        <li>Offline-pauser</li>
